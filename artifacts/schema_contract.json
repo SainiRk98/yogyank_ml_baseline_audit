@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "description": "Input schema contract for Yogyank entitlement scoring pipeline",
+  "target": "target_entitlement_score",
+  "features": {
+    "numeric": {
+      "land_area_acres": {
+        "type": "float",
+        "available_at_inference": true,
+        "source": "Declared at application",
+        "missing_rate": "low"
+      },
+      "historical_repayment_score": {
+        "type": "float",
+        "available_at_inference": true,
+        "source": "Pre-computed from repayment history",
+        "missing_rate": "low"
+      },
+      "annual_income_inr": {
+        "type": "float",
+        "available_at_inference": true,
+        "source": "Declared at application",
+        "missing_rate": "low"
+      },
+      "liability_ratio_pct": {
+        "type": "float",
+        "available_at_inference": true,
+        "source": "Computed from declared liabilities",
+        "missing_rate": "low"
+      },
+      "rainfall_deviation_pct": {
+        "type": "float",
+        "available_at_inference": true,
+        "source": "Historical/seasonal data",
+        "missing_rate": "~15%"
+      },
+      "ndvi_score": {
+        "type": "float",
+        "available_at_inference": true,
+        "source": "Satellite data, available pre-scoring",
+        "missing_rate": "~20%"
+      }
+    },
+    "categorical": {
+      "district": {
+        "type": "string",
+        "available_at_inference": true,
+        "source": "Declared at application"
+      },
+      "crop_type": {
+        "type": "string",
+        "available_at_inference": true,
+        "source": "Declared at application"
+      },
+      "pm_kisan_status": {
+        "type": "string",
+        "available_at_inference": true,
+        "source": "Government database lookup",
+        "note": "Used as feature only. Policy adjustment (-150) applied post-prediction, not in model."
+      },
+      "irrigation_type": {
+        "type": "string",
+        "available_at_inference": true,
+        "source": "Declared at application"
+      },
+      "land_ownership": {
+        "type": "string",
+        "available_at_inference": true,
+        "source": "Declared at application"
+      },
+      "soil_type": {
+        "type": "string",
+        "available_at_inference": true,
+        "source": "Declared at application"
+      },
+      "sales_channel": {
+        "type": "string",
+        "available_at_inference": true,
+        "source": "Declared at application"
+      }
+    }
+  },
+  "excluded_columns": {
+    "defaulted_in_next_12_months": "EXCLUDED — future-information leakage. Not available at scoring time.",
+    "farmer_id": "EXCLUDED — identifier only, no predictive signal.",
+    "application_year": "EXCLUDED — temporal proxy, deployment window unknown."
+  }
+}

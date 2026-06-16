@@ -1,0 +1,18 @@
+{
+  "cv_r2_mean": 0.7076,
+  "cv_r2_std": 0.0191,
+  "holdout": {
+    "r2": 0.6987,
+    "mae": 44.9729,
+    "rmse": 56.4731
+  },
+  "train_rows": 4000,
+  "test_rows": 1000,
+  "random_state": 42,
+  "excluded_features": [
+    "defaulted_in_next_12_months",
+    "farmer_id",
+    "application_year"
+  ],
+  "note": "defaulted_in_next_12_months excluded: future-information leakage. Policy adjustment (pm_kisan_status -150) removed from training labels."
+}
